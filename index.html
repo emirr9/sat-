@@ -3,129 +3,272 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>💖 Sana Özel 💖</title>
+<title>MIREX Premium</title>
+
 <style>
-body {
-    margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    overflow: hidden;
-    text-align: center;
+body{margin:0;font-family:Arial;background:#0f0f0f;color:white;scroll-behavior:smooth;}
+header{background:black;padding:20px;text-align:center;font-size:22px;letter-spacing:2px;}
+
+nav{
+position:sticky;
+top:0;
+background:#111;
+padding:10px;
+text-align:center;
+z-index:1000;
 }
 
-.container {
-    background: rgba(255,255,255,0.8);
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    transition: all 0.5s ease;
+nav button{
+margin:5px;
+padding:8px 15px;
+border:none;
+border-radius:20px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
 }
 
-h1 {
-    color: #ff4d6d;
+.hero{
+text-align:center;
+padding:60px 20px;
+background:linear-gradient(135deg,#000,#1a1a1a);
 }
 
-button {
-    padding: 12px 25px;
-    margin: 10px;
-    border: none;
-    border-radius: 30px;
-    font-size: 18px;
-    cursor: pointer;
-    transition: 0.3s;
+.section{
+padding:40px 20px;
+text-align:center;
 }
 
-#devamBtn {
-    background-color: #ff4d6d;
-    color: white;
+.products{
+display:flex;
+flex-wrap:wrap;
+gap:25px;
+justify-content:center;
 }
 
-#evetBtn {
-    background-color: #ff69b4;
-    color: white;
+.card{
+background:#1c1c1c;
+padding:20px;
+width:250px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.6);
+text-align:center;
 }
 
-#hayirBtn {
-    background-color: #999;
-    color: white;
-    position: absolute;
+.card img{
+width:100%;
+border-radius:15px;
+cursor:pointer;
+transition:0.3s;
 }
 
-.heart {
-    position: absolute;
-    color: #ff4d6d;
-    font-size: 20px;
-    animation: fall 5s linear infinite;
+.card img:hover{transform:scale(1.05);}
+
+.old-price{text-decoration:line-through;color:#777;}
+.new-price{color:#ff2e63;font-size:20px;font-weight:bold;}
+
+button.add{
+margin-top:10px;
+padding:8px 15px;
+border:none;
+border-radius:20px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
 }
 
-@keyframes fall {
-    0% {transform: translateY(-100px);}
-    100% {transform: translateY(100vh);}
+.cart{
+background:#1c1c1c;
+margin:30px;
+padding:20px;
+border-radius:20px;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.9);
+justify-content:center;
+align-items:center;
+}
+
+.modal img{
+width:80%;
+max-width:500px;
+border-radius:20px;
 }
 </style>
 </head>
+
 <body>
 
-<audio autoplay loop>
-    <source src="muzik.mp3" type="audio/mpeg">
-</audio>
+<header>MIREX PREMIUM STREETWEAR</header>
 
-<div class="container">
-    <h1 id="text">Sana önemli bir şey söyleyeceğim</h1>
-    <button id="devamBtn" onclick="nextStep()">Devam</button>
+<nav>
+<button onclick="go('tisort')">Tişört</button>
+<button onclick="go('hoodie')">Hoodie</button>
+<button onclick="go('esofman')">Eşofman</button>
+<button onclick="go('bere')">Bere</button>
+<button onclick="go('sapka')">Şapka</button>
+<button onclick="go('pantolon')">Pantolon</button>
+</nav>
+
+<div class="hero">
+<h1>🔥 Yeni Sezon MIREX</h1>
+<p>Tarzını Yansıt. Gücünü Göster.</p>
+</div>
+
+<div class="section" id="tisort">
+<h2>Tişört</h2>
+<div class="products">
+<div class="card">
+<img src="tisort.jpg" onclick="openModal(this.src)">
+<h3>MIREX Basic Tee</h3>
+<p class="old-price">600 TL</p>
+<p class="new-price">399 TL</p>
+<button class="add" onclick="addToCart('Tişört',399)">Sepete Ekle</button>
+</div>
+</div>
+</div>
+
+<div class="section" id="hoodie">
+<h2>Hoodie</h2>
+<div class="products">
+<div class="card">
+<img src="hoodie.jpg" onclick="openModal(this.src)">
+<h3>MIREX Hoodie</h3>
+<p class="old-price">1000 TL</p>
+<p class="new-price">649 TL</p>
+<button class="add" onclick="addToCart('Hoodie',649)">Sepete Ekle</button>
+</div>
+</div>
+</div>
+
+<div class="section" id="esofman">
+<h2>Eşofman</h2>
+<div class="products">
+<div class="card">
+<img src="esofman.jpg" onclick="openModal(this.src)">
+<h3>MIREX Eşofman Takımı</h3>
+<p class="old-price">1200 TL</p>
+<p class="new-price">699 TL</p>
+<button class="add" onclick="addToCart('Eşofman',699)">Sepete Ekle</button>
+</div>
+</div>
+</div>
+
+<div class="section" id="bere">
+<h2>Bere</h2>
+<div class="products">
+<div class="card">
+<img src="bere.jpg" onclick="openModal(this.src)">
+<h3>MIREX Bere</h3>
+<p class="old-price">400 TL</p>
+<p class="new-price">249 TL</p>
+<button class="add" onclick="addToCart('Bere',249)">Sepete Ekle</button>
+</div>
+</div>
+</div>
+
+<div class="section" id="sapka">
+<h2>Şapka</h2>
+<div class="products">
+<div class="card">
+<img src="sapka.jpg" onclick="openModal(this.src)">
+<h3>MIREX Şapka</h3>
+<p class="old-price">450 TL</p>
+<p class="new-price">299 TL</p>
+<button class="add" onclick="addToCart('Şapka',299)">Sepete Ekle</button>
+</div>
+</div>
+</div>
+
+<div class="section" id="pantolon">
+<h2>Pantolon</h2>
+<div class="products">
+<div class="card">
+<img src="pantolon.jpg" onclick="openModal(this.src)">
+<h3>MIREX Pantolon</h3>
+<p class="old-price">900 TL</p>
+<p class="new-price">649 TL</p>
+<button class="add" onclick="addToCart('Pantolon',649)">Sepete Ekle</button>
+</div>
+</div>
+</div>
+
+<div class="cart">
+<h3>🛒 Sepet</h3>
+<div id="cartItems"></div>
+<h4>Toplam: <span id="total">0</span> TL</h4>
+<button class="add" onclick="checkout()">Siparişi WhatsApp ile Gönder</button>
+</div>
+
+<div class="modal" id="modal" onclick="closeModal()">
+<img id="modalImg">
 </div>
 
 <script>
-let step = 0;
-const text = document.getElementById("text");
-const container = document.querySelector(".container");
 
-function nextStep() {
-    step++;
-    if(step === 1){
-        text.innerText = "Emin misin güzelim?";
-    }
-    else if(step === 2){
-        text.innerText = "Bak söylüyorum";
-    }
-    else if(step === 3){
-        text.innerText = "Benimle sevgili olur musun?";
-        document.getElementById("devamBtn").style.display = "none";
-
-        const evet = document.createElement("button");
-        evet.innerText = "Evet 💖";
-        evet.id = "evetBtn";
-        evet.onclick = finalStep;
-
-        const hayir = document.createElement("button");
-        hayir.innerText = "Hayır";
-        hayir.id = "hayirBtn";
-
-        hayir.onmouseover = function(){
-            hayir.style.top = Math.random()*80 + "%";
-            hayir.style.left = Math.random()*80 + "%";
-        }
-
-        container.appendChild(evet);
-        container.appendChild(hayir);
-    }
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
-function finalStep(){
-    container.innerHTML = "<h1>💖 Çok mutlu ettin! Seni seviyorum! 💖</h1>";
-    for(let i=0;i<50;i++){
-        let heart = document.createElement("div");
-        heart.classList.add("heart");
-        heart.innerHTML = "💖";
-        heart.style.left = Math.random()*100 + "vw";
-        heart.style.animationDuration = (Math.random()*3+2) + "s";
-        document.body.appendChild(heart);
-    }
+let cart=[];
+
+function addToCart(name,price){
+let item=cart.find(p=>p.name===name);
+if(item)item.qty++;
+else cart.push({name,price,qty:1});
+renderCart();
 }
+
+function renderCart(){
+let cartItems=document.getElementById("cartItems");
+let total=0;
+cartItems.innerHTML="";
+cart.forEach((item,index)=>{
+total+=item.price*item.qty;
+cartItems.innerHTML+=`
+<div>
+${item.name} x${item.qty} - ${item.price*item.qty} TL
+<button onclick="changeQty(${index},-1)">-</button>
+<button onclick="changeQty(${index},1)">+</button>
+</div>
+`;
+});
+document.getElementById("total").innerText=total;
+}
+
+function changeQty(index,change){
+cart[index].qty+=change;
+if(cart[index].qty<=0)cart.splice(index,1);
+renderCart();
+}
+
+function checkout(){
+if(cart.length===0){alert("Sepet boş!");return;}
+let message="Sipariş:\n";
+let total=0;
+cart.forEach(item=>{
+message+=`${item.name} x${item.qty} - ${item.price*item.qty} TL\n`;
+total+=item.price*item.qty;
+});
+message+=`Toplam: ${total} TL`;
+let phone="905XXXXXXXXX";
+window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`);
+}
+
+function openModal(src){
+document.getElementById("modal").style.display="flex";
+document.getElementById("modalImg").src=src;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
 </script>
 
 </body>
