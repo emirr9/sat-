@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Sana Özel 💖</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    background: rgba(255,255,255,0.8);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: all 0.5s ease;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#devamBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#evetBtn {
+    background-color: #ff69b4;
+    color: white;
+}
+
+#hayirBtn {
+    background-color: #999;
+    color: white;
+    position: absolute;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-100px);}
+    100% {transform: translateY(100vh);}
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="muzik.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1 id="text">Sana önemli bir şey söyleyeceğim</h1>
+    <button id="devamBtn" onclick="nextStep()">Devam</button>
+</div>
+
+<script>
+let step = 0;
+const text = document.getElementById("text");
+const container = document.querySelector(".container");
+
+function nextStep() {
+    step++;
+    if(step === 1){
+        text.innerText = "Emin misin güzelim?";
+    }
+    else if(step === 2){
+        text.innerText = "Bak söylüyorum";
+    }
+    else if(step === 3){
+        text.innerText = "Benimle sevgili olur musun?";
+        document.getElementById("devamBtn").style.display = "none";
+
+        const evet = document.createElement("button");
+        evet.innerText = "Evet 💖";
+        evet.id = "evetBtn";
+        evet.onclick = finalStep;
+
+        const hayir = document.createElement("button");
+        hayir.innerText = "Hayır";
+        hayir.id = "hayirBtn";
+
+        hayir.onmouseover = function(){
+            hayir.style.top = Math.random()*80 + "%";
+            hayir.style.left = Math.random()*80 + "%";
+        }
+
+        container.appendChild(evet);
+        container.appendChild(hayir);
+    }
+}
+
+function finalStep(){
+    container.innerHTML = "<h1>💖 Çok mutlu ettin! Seni seviyorum! 💖</h1>";
+    for(let i=0;i<50;i++){
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.animationDuration = (Math.random()*3+2) + "s";
+        document.body.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
